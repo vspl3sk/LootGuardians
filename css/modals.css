@@ -1,0 +1,144 @@
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: modalFade 0.3s ease-out;
+}
+
+.modal-content {
+    background: #2a2a1a;
+    border: 4px solid #d4a04a;
+    border-radius: 48px;
+    padding: 25px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    animation: modalPop 0.3s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+.modal-icon {
+    font-size: 60px;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+.modal-title {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #ffd966;
+    margin-bottom: 12px;
+    text-shadow: 0 1px 2px black;
+}
+
+.rewards-list {
+    background: #1a2a1a;
+    border-radius: 20px;
+    padding: 10px;
+    max-height: 350px;
+    overflow-y: auto;
+    margin: 15px 0;
+    text-align: left;
+}
+
+.reward-item {
+    background: #2a3a2a;
+    border: 1px solid #d4a04a;
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: #ffefc0;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.5);
+}
+
+.reward-item strong {
+    color: #ffd966;
+    font-weight: bold;
+}
+
+.curses-list {
+    max-height: 350px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.curse-item {
+    background: #2a2a2a;
+    border: 1px solid #8b0000;
+    border-radius: 20px;
+    padding: 12px;
+    text-align: left;
+    color: #ffefc0;
+}
+
+.curse-name {
+    font-weight: bold;
+    color: #ff6666;
+    font-size: 1rem;
+}
+
+.curse-desc {
+    font-size: 0.85rem;
+    color: #e8dbaa;
+    margin-top: 5px;
+}
+
+.curse-penalty {
+    font-size: 0.85rem;
+    color: #ffaa44;
+    margin-top: 5px;
+}
+
+.curses-total-penalty {
+    background: #8b0000;
+    padding: 10px;
+    border-radius: 16px;
+    color: #ffcccc;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.force-content {
+    border-color: #ff4444;
+}
+
+.ring-slot-content {
+    max-width: 320px;
+}
+
+.ring-slot-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.ring-slot-btn {
+    background: #4a6a3a;
+    color: #ffefc0;
+    padding: 12px 20px;
+    font-size: 1rem;
+    min-width: 120px;
+    box-shadow: 0 3px 0 #2a4a2a;
+}
+
+.ring-slot-btn:hover {
+    background: #5a8a4a;
+    transform: translateY(-1px);
+}
+
+.ring-slot-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #2a4a2a;
+}

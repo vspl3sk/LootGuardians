@@ -1,0 +1,91 @@
+.start-gear-panel {
+    background: #2a2a1a;
+    border: 3px solid #d4a04a;
+    border-radius: 32px;
+    padding: 25px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.start-title {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #ffd966;
+    margin-bottom: 15px;
+}
+
+.start-subtitle {
+    font-size: 1rem;
+    color: #b89a5a;
+    margin-bottom: 15px;
+}
+
+.gear-selection, .door-selection {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.gear-card, .door-card-start {
+    background: #1e2a2a;
+    border: 3px solid #4a6a5a;
+    border-radius: 20px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 110px;
+}
+
+.gear-card.selected, .door-card-start.selected {
+    background: #4a6a3a;
+    border-color: #ffd700;
+    transform: scale(1.02);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+}
+
+.gear-card:hover, .door-card-start:hover {
+    transform: scale(1.03);
+    background: #2a4a2a;
+}
+
+.gear-icon {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+}
+
+.gear-name {
+    font-weight: bold;
+    color: #ffd966;
+    font-size: 0.85rem;
+}
+
+.gear-desc {
+    font-size: 0.7rem;
+    color: #b89a5a;
+}
+
+.selection-counter {
+    font-size: 1rem;
+    color: #ffd966;
+    margin: 15px 0;
+    padding: 8px;
+    background: #0d1c1a;
+    border-radius: 30px;
+}
+
+.start-btn {
+    background: #c9922b;
+    font-size: 1.3rem;
+    padding: 15px 30px;
+    width: auto;
+    min-width: 250px;
+}
+
+.start-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}

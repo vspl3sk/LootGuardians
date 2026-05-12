@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loot Keepers - Двери судьбы</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/stats.css">
+    <link rel="stylesheet" href="css/start.css">
+    <link rel="stylesheet" href="css/door.css">
+    <link rel="stylesheet" href="css/chests.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/quick-access.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/modals.css">
+    <link rel="stylesheet" href="css/inventory.css">
+    <link rel="stylesheet" href="css/trader.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Панель статистики -->
+        <div class="stats-panel">
+            <div class="stat-card" id="levelStat">
+                <div class="stat-icon">🗡️</div>
+                <div class="stat-value" id="levelValue">1</div>
+                <div class="stat-label">Уровень</div>
+            </div>
+            <div class="stat-card" id="powerStat">
+                <div class="stat-icon">⚔️</div>
+                <div class="stat-value" id="powerValue">1</div>
+                <div class="stat-label">Сила</div>
+            </div>
+            <div class="stat-card clickable" id="curseStat">
+                <div class="stat-icon">😈</div>
+                <div class="stat-value" id="curseValue">0</div>
+                <div class="stat-label">Проклятия</div>
+            </div>
+            <div class="stat-card clickable" id="inventoryStat">
+                <div class="stat-icon">🎒</div>
+                <div class="stat-value" id="inventoryCount">0</div>
+                <div class="stat-label">Инвентарь</div>
+            </div>
+            <div class="stat-card clickable" id="monstersStat">
+                <div class="stat-icon">🃏</div>
+                <div class="stat-value" id="monstersCount">0</div>
+                <div class="stat-label">Карты монстров</div>
+            </div>
+            <div class="stat-card" id="goldStat">
+                <div class="stat-icon">💰</div>
+                <div class="stat-value" id="goldValue">500</div>
+                <div class="stat-label">Золото</div>
+            </div>
+        </div>
+
+        <!-- Стартовая панель -->
+        <div class="start-gear-panel" id="startGearPanel">
+            <div class="start-title">⚔️ ПРИГОТОВЬСЯ К ПОДЗЕМЕЛЬЮ ⚔️</div>
+            <div class="start-subtitle">Выбери 2 предмета</div>
+            <div class="gear-selection" id="gearSelection"></div>
+            <div class="start-subtitle">Выбери 1 карту монстра (можно использовать как помощника в бою)</div>
+            <div class="door-selection" id="doorSelection"></div>
+            <div class="selection-counter" id="selectionCounter">Выбрано предметов: 0/2 | Монстров: 0/1</div>
+            <button id="startDungeonBtn" class="start-btn" disabled>🚪 ОТПРАВИТЬСЯ В ПОДЗЕМЕЛЬЕ</button>
+        </div>
+
+        <!-- Дверь -->
+        <div class="door-card" id="doorCard" style="display: none;">
+            <div class="monster-name-badge" id="monsterNameBadge" style="display: none;">
+                <span class="monster-name-icon">👾</span>
+                <span class="monster-name-text" id="monsterNameText"></span>
+            </div>
+            <div class="monster-power-badge" id="monsterPowerBadge" style="display: none;">
+                <span class="power-icon">💪</span>
+                <span class="power-value" id="monsterPowerValue">0</span>
+            </div>
+            <div class="door-icon" id="doorIcon">🚪</div>
+            <div class="monster-icon" id="monsterIcon" style="display: none;"></div>
+            <div class="monster-flavor" id="monsterFlavor" style="display: none;"></div>
+            <div class="monster-failure" id="monsterFailure" style="display: none;"></div>
+        </div>
+
+        <!-- Сундуки -->
+        <div class="chests-container" id="chestsContainer" style="display: none;">
+            <div class="chests-title">🎁 НАГРАДЫ 🎁</div>
+            <div class="chests-grid" id="chestsGrid"></div>
+            <button id="claimRewardsBtn" class="claim-btn">📦 ЗАБРАТЬ ВСЕ НАГРАДЫ</button>
+        </div>
+
+        <!-- Сообщения -->
+        <div class="message" id="messageBox"></div>
+
+        <!-- Кнопки боя -->
+        <div class="buttons fight-buttons" id="fightButtons" style="display: none;">
+            <button id="fightBtn" class="fight-btn">⚔️ БИТЬСЯ</button>
+            <button id="runBtn" class="fight-btn">🏃‍♂️ СБЕЖАТЬ</button>
+        </div>
+
+        <!-- Панель быстрого доступа -->
+        <div class="quick-access-panel" id="quickAccessPanel">
+            <div class="quick-title">🃏 КАРТЫ МОНСТРОВ (нажми для призыва)</div>
+            <div class="quick-monsters" id="quickMonsters"></div>
+        </div>
+    </div>
+
+    <!-- Модальное окно награды -->
+    <div class="modal" id="rewardModal" style="display: none;">
+        <div class="modal-content reward-content">
+            <div class="modal-icon">🎁</div>
+            <div class="modal-title">Награда за победу!</div>
+            <div class="rewards-list" id="rewardsList"></div>
+            <button class="modal-close-btn" id="modalCloseBtn">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно инвентаря -->
+    <div class="modal" id="inventoryModal" style="display: none;">
+        <div class="modal-content inventory-content">
+            <div class="modal-title">🎒 ИНВЕНТАРЬ</div>
+            <div class="inventory-stats-bonus" id="inventoryBonusDisplay"></div>
+            
+            <!-- Панель экипировки -->
+            <div class="equipment-panel" id="equipmentPanel">
+                <div class="equipment-title">⚔️ ЭКИПИРОВКА</div>
+                <div class="equipment-slots" id="equipmentSlots"></div>
+            </div>
+            
+            <div class="inventory-tabs">
+                <button class="tab-btn active" data-tab="all">Все</button>
+                <button class="tab-btn" data-tab="equipment">⚔️ Снаряжение</button>
+                <button class="tab-btn" data-tab="consumable">🧪 Расходники</button>
+                <button class="tab-btn" data-tab="monsters">👾 Карты монстров</button>
+            </div>
+            <div class="inventory-list" id="inventoryList"></div>
+            <button class="modal-close-btn" id="inventoryCloseBtn">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно проклятий -->
+    <div class="modal" id="cursesModal" style="display: none;">
+        <div class="modal-content curses-content">
+            <div class="modal-title">😈 АКТИВНЫЕ ПРОКЛЯТИЯ</div>
+            <div class="curses-list" id="cursesList"></div>
+            <div class="curses-total-penalty" id="cursesTotalPenalty"></div>
+            <button class="modal-close-btn" id="cursesCloseBtn">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно форс-мажора -->
+    <div class="modal" id="forceModal" style="display: none;">
+        <div class="modal-content force-content">
+            <div class="modal-icon">⚠️</div>
+            <div class="modal-title" id="forceTitle"></div>
+            <div class="modal-desc" id="forceDesc"></div>
+            <button class="modal-close-btn" id="forceCloseBtn">Продолжить</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно торговца -->
+    <div class="modal" id="traderModal" style="display: none;">
+        <div class="modal-content trader-content">
+            <div class="modal-title">🧙‍♂️ СТРАНСТВУЮЩИЙ ТОРГОВЕЦ</div>
+            <div class="trader-gold">💰 Твоё золото: <span id="traderGoldDisplay">0</span></div>
+            <div class="trader-section">
+                <div class="trader-section-title">📦 ТОВАРЫ НА ПРОДАЖУ</div>
+                <div class="trader-items-list" id="traderItemsList"></div>
+            </div>
+            <div class="trader-section">
+                <div class="trader-section-title">🎒 ТВОЙ ИНВЕНТАРЬ (нажми Продать)</div>
+                <div class="trader-items-list" id="playerInventoryForSale"></div>
+            </div>
+            <button class="modal-close-btn" id="traderCloseBtn">Покинуть торговца</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно выбора слота для кольца -->
+<div class="modal" id="ringSlotModal" style="display: none;">
+    <div class="modal-content ring-slot-content">
+        <div class="modal-icon">💍</div>
+        <div class="modal-title">Выбери слот для кольца</div>
+        <div class="ring-slot-buttons">
+            <button id="ringSlot1Btn" class="ring-slot-btn">💍 Кольцо 1</button>
+            <button id="ringSlot2Btn" class="ring-slot-btn">💍 Кольцо 2</button>
+        </div>
+        <button class="modal-close-btn" id="ringSlotCloseBtn">Отмена</button>
+    </div>
+</div>
+
+    <script src="js/data/items.js"></script>
+    <script src="js/data/monsters.js"></script>
+    <script src="js/data/curses.js"></script>
+    <script src="js/gameState.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/curses.js"></script>
+    <script src="js/core/inventory.js"></script>
+    <script src="js/core/combat.js"></script>
+    <script src="js/ui/startScreen.js"></script>
+    <script src="js/ui/door.js"></script>
+    <script src="js/ui/quickAccess.js"></script>
+    <script src="js/ui/modals.js"></script>
+    <script src="js/ui/trader.js"></script>
+    <script src="js/events.js"></script>
+</body>
+</html>

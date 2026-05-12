@@ -1,0 +1,140 @@
+.door-card {
+    position: relative;
+    background: #5a3a1a;
+    background-image: radial-gradient(circle at 30% 40%, rgba(160, 120, 70, 0.3) 2%, transparent 2.5%);
+    background-size: 20px 20px;
+    border: 8px ridge #d4a04a;
+    border-radius: 32px;
+    padding: 40px 30px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 12px 0 #3a2a10;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.door-card:hover {
+    transform: scale(1.01);
+    background: #6b4a2a;
+}
+
+.monster-name-badge {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    background: #2a1a0a;
+    border-radius: 40px;
+    padding: 8px 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    border: 1px solid #d4a04a;
+    z-index: 10;
+}
+
+.monster-name-icon {
+    font-size: 1.2rem;
+}
+
+.monster-name-text {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #ffaa44;
+}
+
+.monster-power-badge {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background: #2a1a0a;
+    border-radius: 40px;
+    padding: 8px 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    border: 1px solid #d4a04a;
+    z-index: 10;
+}
+
+.power-icon {
+    font-size: 1.2rem;
+}
+
+.power-value {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ffaa44;
+}
+
+.door-icon {
+    font-size: 120px;
+    filter: drop-shadow(4px 8px 6px rgba(0,0,0,0.4));
+    margin-bottom: 15px;
+}
+
+.monster-icon {
+    font-size: 120px;
+    filter: drop-shadow(4px 8px 6px rgba(0,0,0,0.4));
+    margin-bottom: 15px;
+}
+
+.monster-flavor {
+    font-size: 1rem;
+    color: #ffcc88;
+    background: #2a1a0aaa;
+    padding: 10px 20px;
+    border-radius: 30px;
+    margin-top: 15px;
+    max-width: 90%;
+    font-style: italic;
+}
+
+.monster-failure {
+    font-size: 0.9rem;
+    color: #ff8888;
+    background: #2a1a0aaa;
+    padding: 8px 16px;
+    border-radius: 30px;
+    margin-top: 10px;
+    max-width: 90%;
+}
+
+.active-bonus-badge {
+    background: #44aa44;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin-top: 8px;
+    animation: bonusPulse 0.5s ease-out;
+}
+
+.force-effect-badge {
+    background: #ff6600;
+    color: #1f1404;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin-top: 8px;
+    animation: forcePulse 0.5s ease-out;
+}
+
+.myopia-badge {
+    background: #8866aa;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin-top: 8px;
+    animation: forcePulse 0.5s ease-out;
+}

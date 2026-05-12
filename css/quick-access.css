@@ -1,0 +1,68 @@
+.quick-access-panel {
+    background: #0d1c1a;
+    border-radius: 24px;
+    padding: 15px;
+    margin-top: 10px;
+    border: 1px solid #3a6a5a;
+    flex-shrink: 0;
+}
+
+.quick-title {
+    font-size: 0.9rem;
+    color: #ffd966;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.quick-monsters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+.quick-monster-card {
+    background: #2a3a2a;
+    border: 2px solid #d4a04a;
+    border-radius: 20px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quick-monster-card:hover {
+    transform: scale(1.05);
+    background: #3a5a3a;
+    border-color: #ffd700;
+}
+
+.quick-monster-icon {
+    font-size: 2.2rem;
+}
+
+.quick-monster-info {
+    text-align: left;
+}
+
+.quick-monster-name {
+    font-weight: bold;
+    color: #ffd966;
+    font-size: 0.9rem;
+}
+
+.quick-monster-power {
+    font-size: 0.8rem;
+    color: #ffaa44;
+}
+
+.quick-empty {
+    color: #ffd966;
+    text-align: center;
+    padding: 15px;
+    font-size: 0.9rem;
+    background: #2a3a2a;
+    border-radius: 20px;
+}

@@ -1,0 +1,55 @@
+@media (max-width: 768px) {
+    .game-container {
+        padding: 15px;
+    }
+    
+    .stats-panel {
+        gap: 8px;
+    }
+    
+    .stat-icon {
+        font-size: 1.3rem;
+    }
+    
+    .stat-value {
+        font-size: 1.3rem;
+    }
+    
+    .door-icon, .monster-icon {
+        font-size: 80px;
+    }
+    
+    .door-card {
+        padding: 30px 20px;
+        min-height: 320px;
+    }
+    
+    .gear-card, .door-card-start {
+        min-width: 85px;
+        padding: 10px;
+    }
+    
+    .gear-icon {
+        font-size: 1.8rem;
+    }
+    
+    .chest-icon {
+        font-size: 50px;
+    }
+    
+    .quick-monster-icon {
+        font-size: 1.5rem;
+    }
+    
+    .quick-monster-card {
+        padding: 6px 12px;
+    }
+    
+    .equipment-slots {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .inventory-item-actions {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,62 @@
+.buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+button, .fight-btn {
+    background: #c9922b;
+    border: none;
+    font-weight: bold;
+    font-size: 1.2rem;
+    padding: 14px 28px;
+    border-radius: 60px;
+    color: #1f1404;
+    box-shadow: 0 4px 0 #6b4216;
+    transition: 0.07s linear;
+    cursor: pointer;
+    font-family: inherit;
+    flex: 0 1 auto;
+    min-width: 150px;
+}
+
+button:hover, .fight-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #6b4216;
+    background: #d9a84b;
+}
+
+button:active, .fight-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #6b4216;
+}
+
+.fight-buttons {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.fight-btn {
+    background: #9b4a1a;
+    color: #ffefc0;
+    box-shadow: 0 4px 0 #542a0f;
+}
+
+.modal-close-btn {
+    background: #c9922b;
+    padding: 10px 24px;
+    font-size: 1rem;
+    min-width: auto;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.modal-close-btn:hover {
+    background: #d9a84b;
+    transform: translateY(-1px);
+}

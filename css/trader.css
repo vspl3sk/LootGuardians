@@ -1,0 +1,78 @@
+.trader-content {
+    max-width: 700px;
+    width: 95%;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.trader-gold {
+    font-size: 1.2rem;
+    color: #ffd966;
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: #0d1c1a;
+    border-radius: 20px;
+}
+
+.trader-section {
+    margin-bottom: 20px;
+}
+
+.trader-section-title {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #d4a04a;
+    margin-bottom: 12px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #d4a04a;
+}
+
+.trader-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.trader-item {
+    background: #1e2a2a;
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.trader-item-info {
+    flex: 1;
+}
+
+.trader-item-name {
+    font-weight: bold;
+    color: #ffd966;
+}
+
+.trader-item-desc {
+    font-size: 0.75rem;
+    color: #b89a5a;
+}
+
+.trader-item-price {
+    font-size: 0.8rem;
+    color: #ffaa44;
+    margin-top: 4px;
+}
+
+.trader-buy-btn, .trader-sell-btn {
+    background: #4a6a3a;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    min-width: auto;
+    box-shadow: none;
+}
+
+.trader-sell-btn {
+    background: #8b6a3a;
+}
