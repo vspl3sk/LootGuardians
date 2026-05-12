@@ -1,55 +1,457 @@
+/* ===== МОБИЛЬНАЯ ВЕРСИЯ (до 768px) ===== */
 @media (max-width: 768px) {
-    .game-container {
-        padding: 15px;
+    body {
+        padding: 10px;
     }
     
+    .game-container {
+        padding: 15px;
+        border-radius: 32px;
+    }
+    
+    /* Панель статистики - 2 ряда по 3 колонки */
     .stats-panel {
+        grid-template-columns: repeat(3, 1fr);
         gap: 8px;
+        margin-bottom: 20px;
+    }
+    
+    .stat-card {
+        padding: 10px 5px;
     }
     
     .stat-icon {
         font-size: 1.3rem;
+        margin-bottom: 4px;
     }
     
     .stat-value {
-        font-size: 1.3rem;
+        font-size: 1.4rem;
     }
     
-    .door-icon, .monster-icon {
-        font-size: 80px;
+    .stat-label {
+        font-size: 0.6rem;
+        margin-top: 3px;
     }
     
-    .door-card {
-        padding: 30px 20px;
-        min-height: 320px;
+    /* Стартовая панель */
+    .start-gear-panel {
+        padding: 15px;
+    }
+    
+    .start-title {
+        font-size: 1.2rem;
+    }
+    
+    .start-subtitle {
+        font-size: 0.85rem;
+        margin-bottom: 10px;
     }
     
     .gear-card, .door-card-start {
-        min-width: 85px;
-        padding: 10px;
+        min-width: 75px;
+        padding: 8px;
     }
     
     .gear-icon {
-        font-size: 1.8rem;
-    }
-    
-    .chest-icon {
-        font-size: 50px;
-    }
-    
-    .quick-monster-icon {
         font-size: 1.5rem;
     }
     
-    .quick-monster-card {
+    .gear-name {
+        font-size: 0.7rem;
+    }
+    
+    .gear-desc {
+        font-size: 0.6rem;
+    }
+    
+    .selection-counter {
+        font-size: 0.8rem;
+        padding: 6px;
+    }
+    
+    .start-btn {
+        font-size: 1rem;
+        padding: 10px 20px;
+        min-width: 180px;
+    }
+    
+    /* Дверь */
+    .door-card {
+        padding: 20px 15px;
+        min-height: 280px;
+        margin-bottom: 15px;
+    }
+    
+    .door-icon, .monster-icon {
+        font-size: 70px;
+        margin-bottom: 10px;
+    }
+    
+    .monster-name-badge, .monster-power-badge {
+        padding: 4px 10px;
+        top: 10px;
+    }
+    
+    .monster-name-text, .power-value {
+        font-size: 0.8rem;
+    }
+    
+    .monster-flavor {
+        font-size: 0.8rem;
         padding: 6px 12px;
+        margin-top: 10px;
+    }
+    
+    .monster-failure {
+        font-size: 0.7rem;
+        padding: 5px 10px;
+    }
+    
+    /* Сундуки */
+    .chests-container {
+        padding: 15px;
+    }
+    
+    .chests-title {
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+    }
+    
+    .chest-item {
+        padding: 12px 18px;
+    }
+    
+    .chest-icon {
+        font-size: 45px;
+    }
+    
+    .chest-label {
+        font-size: 0.7rem;
+    }
+    
+    .claim-btn {
+        font-size: 1rem;
+        padding: 10px 20px;
+        min-width: 160px;
+    }
+    
+    /* Сообщения */
+    .message {
+        padding: 12px;
+        min-height: 70px;
+        font-size: 0.85rem;
+        margin: 10px 0 15px;
+    }
+    
+    /* Кнопки */
+    .buttons {
+        gap: 12px;
+        margin-bottom: 15px;
+    }
+    
+    button, .fight-btn {
+        font-size: 0.9rem;
+        padding: 10px 16px;
+        min-width: 110px;
+    }
+    
+    .fight-buttons {
+        gap: 12px;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    /* Панель быстрого доступа */
+    .quick-access-panel {
+        padding: 10px;
+    }
+    
+    .quick-title {
+        font-size: 0.75rem;
+    }
+    
+    .quick-monster-card {
+        padding: 5px 10px;
+        gap: 8px;
+    }
+    
+    .quick-monster-icon {
+        font-size: 1.3rem;
+    }
+    
+    .quick-monster-name {
+        font-size: 0.7rem;
+    }
+    
+    .quick-monster-power {
+        font-size: 0.6rem;
+    }
+    
+    /* Модальные окна */
+    .modal-content {
+        padding: 18px;
+        max-width: 330px;
+    }
+    
+    .modal-icon {
+        font-size: 45px;
+    }
+    
+    .modal-title {
+        font-size: 1.2rem;
+        margin-bottom: 8px;
+    }
+    
+    .modal-close-btn {
+        padding: 8px 20px;
+        font-size: 0.85rem;
+    }
+    
+    /* Инвентарь */
+    .inventory-content {
+        max-width: 95%;
+        padding: 15px;
+    }
+    
+    .inventory-stats-bonus {
+        font-size: 0.8rem;
+        padding: 8px;
+    }
+    
+    .tab-btn {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+    }
+    
+    .inventory-list {
+        max-height: 350px;
+        gap: 8px;
+    }
+    
+    .inventory-item {
+        padding: 10px;
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .inventory-item-info {
+        margin-bottom: 8px;
+    }
+    
+    .inventory-item-name {
+        font-size: 0.85rem;
+    }
+    
+    .inventory-item-desc {
+        font-size: 0.7rem;
+    }
+    
+    .inventory-item-actions {
+        flex-direction: row;
+        justify-content: center;
+        gap: 8px;
+    }
+    
+    .inventory-item-use, .inventory-item-equip, .inventory-item-sell {
+        padding: 5px 10px;
+        font-size: 0.65rem;
+    }
+    
+    /* Экипировка */
+    .equipment-panel {
+        padding: 10px;
+    }
+    
+    .equipment-title {
+        font-size: 0.85rem;
     }
     
     .equipment-slots {
         grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+    
+    .equipment-slot {
+        padding: 5px;
+    }
+    
+    .equipment-slot-name {
+        font-size: 0.6rem;
+    }
+    
+    .equipped-item {
+        font-size: 0.65rem;
+        padding: 3px;
+    }
+    
+    .empty-slot {
+        font-size: 0.6rem;
+    }
+    
+    /* Торговец */
+    .trader-content {
+        padding: 15px;
+    }
+    
+    .trader-gold {
+        font-size: 1rem;
+        padding: 8px;
+    }
+    
+    .trader-section-title {
+        font-size: 0.85rem;
+    }
+    
+    .trader-item {
+        padding: 8px;
+    }
+    
+    .trader-item-name {
+        font-size: 0.8rem;
+    }
+    
+    .trader-item-desc {
+        font-size: 0.65rem;
+    }
+    
+    .trader-item-price {
+        font-size: 0.7rem;
+    }
+    
+    .trader-buy-btn, .trader-sell-btn {
+        padding: 5px 10px;
+        font-size: 0.7rem;
+    }
+    
+    /* Проклятия */
+    .curse-item {
+        padding: 8px;
+    }
+    
+    .curse-name {
+        font-size: 0.85rem;
+    }
+    
+    .curse-desc, .curse-penalty {
+        font-size: 0.7rem;
+    }
+    
+    /* Анимация кубика */
+    .dice-roll {
+        font-size: 0.9rem;
+        padding: 3px 8px;
+    }
+}
+
+/* ===== МАЛЕНЬКИЕ ТЕЛЕФОНЫ (до 480px) ===== */
+@media (max-width: 480px) {
+    .stats-panel {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+    
+    .gear-card, .door-card-start {
+        min-width: 65px;
+        padding: 6px;
+    }
+    
+    .gear-icon {
+        font-size: 1.2rem;
+    }
+    
+    .chests-grid {
+        gap: 10px;
+    }
+    
+    .chest-item {
+        padding: 8px 12px;
+    }
+    
+    .chest-icon {
+        font-size: 35px;
+    }
+    
+    .inventory-tabs {
+        gap: 6px;
+    }
+    
+    .tab-btn {
+        padding: 4px 8px;
+        font-size: 0.65rem;
+    }
+    
+    .ring-slot-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .ring-slot-btn {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+        min-width: auto;
     }
     
     .inventory-item-actions {
-        flex-direction: column;
+        flex-wrap: wrap;
+    }
+}
+
+/* ===== ПЛАНШЕТЫ (768px - 1024px) ===== */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .stats-panel {
+        grid-template-columns: repeat(6, 1fr);
+    }
+    
+    .stat-icon {
+        font-size: 1.6rem;
+    }
+    
+    .stat-value {
+        font-size: 1.6rem;
+    }
+    
+    .door-icon, .monster-icon {
+        font-size: 90px;
+    }
+    
+    .equipment-slots {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ===== АЛЬБОМНАЯ ОРИЕНТАЦИЯ НА ТЕЛЕФОНЕ ===== */
+@media (max-width: 896px) and (orientation: landscape) {
+    .game-container {
+        padding: 10px;
+    }
+    
+    .stats-panel {
+        margin-bottom: 10px;
+    }
+    
+    .door-card {
+        min-height: 200px;
+        padding: 15px;
+        margin-bottom: 10px;
+    }
+    
+    .door-icon, .monster-icon {
+        font-size: 50px;
+    }
+    
+    .message {
+        min-height: 50px;
+        padding: 8px;
+        font-size: 0.75rem;
+    }
+    
+    .quick-access-panel {
+        margin-top: 5px;
+        padding: 8px;
+    }
+    
+    .quick-monster-card {
+        padding: 4px 8px;
     }
 }
